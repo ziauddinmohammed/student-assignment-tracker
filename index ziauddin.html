@@ -5,19 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Assignment Tracker</title>
+    <meta name="description" content="Student Assignment Tracking and Deadline Management System">
 
+    <title>StudyTrack | Student Assignment Manager</title>
+
+    <!-- Connect CSS -->
     <link rel="stylesheet" href="style.css">
 
+    <!-- Connect JavaScript -->
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Main Application -->
     <div class="app-container">
 
-        <!-- Sidebar -->
+        <!-- SIDEBAR -->
         <aside class="sidebar">
 
             <div class="logo">
@@ -25,20 +28,25 @@
                 <h2>StudyTrack</h2>
             </div>
 
-            <p class="menu-heading">MENU</p>
+            <p class="menu-heading">MAIN MENU</p>
 
             <nav class="navigation">
+
                 <a href="#dashboard" class="nav-link active">
-                    <span>▦</span> Dashboard
+                    <span>▦</span>
+                    Dashboard
                 </a>
 
                 <a href="#assignments" class="nav-link">
-                    <span>▤</span> My Assignments
+                    <span>▤</span>
+                    My Assignments
                 </a>
 
                 <a href="#add-assignment" class="nav-link">
-                    <span>＋</span> Add Assignment
+                    <span>＋</span>
+                    Add Assignment
                 </a>
+
             </nav>
 
             <div class="sidebar-bottom">
@@ -49,63 +57,75 @@
         </aside>
 
 
-        <!-- Main Content -->
+        <!-- MAIN CONTENT -->
         <main class="main-content">
 
-            <!-- Header -->
+            <!-- HEADER -->
             <header class="top-header">
 
-                <div>
-                    <p class="welcome-text">YOUR STUDY DASHBOARD</p>
+                <div class="header-content">
+
+                    <p class="welcome-text">
+                        YOUR STUDY DASHBOARD
+                    </p>
+
                     <h1>Stay on top of your assignments.</h1>
+
                     <p class="subtitle">
                         Organise your coursework and manage your deadlines
                         in one place.
                     </p>
+
                 </div>
 
                 <div class="date-display">
-                    <span> TODAY </span>
+                    <span>TODAY</span>
                     <strong id="currentDate">Loading date...</strong>
                 </div>
 
             </header>
 
 
-            <!-- Dashboard Statistics -->
+            <!-- DASHBOARD -->
             <section id="dashboard" class="dashboard-section">
 
                 <div class="section-heading">
                     <div>
-                        <h2>Overview</h2>
-                        <p>Track your academic progress.</p>
+                        <h2>Dashboard Overview</h2>
+                        <p>Monitor your academic progress.</p>
                     </div>
                 </div>
 
+
+                <!-- STATISTICS -->
                 <div class="stats-grid">
 
                     <div class="stat-card total-card">
                         <div class="stat-icon">▣</div>
                         <p>Total Assignments</p>
                         <h2 id="totalCount">0</h2>
+                        <small>All your assignments</small>
                     </div>
 
                     <div class="stat-card pending-card">
                         <div class="stat-icon">◷</div>
                         <p>Pending</p>
                         <h2 id="pendingCount">0</h2>
+                        <small>Waiting to be completed</small>
                     </div>
 
                     <div class="stat-card progress-card">
                         <div class="stat-icon">↗</div>
                         <p>In Progress</p>
                         <h2 id="progressCount">0</h2>
+                        <small>Currently being worked on</small>
                     </div>
 
                     <div class="stat-card completed-card">
                         <div class="stat-icon">✓</div>
                         <p>Completed</p>
                         <h2 id="completedCount">0</h2>
+                        <small>Successfully finished</small>
                     </div>
 
                 </div>
@@ -113,29 +133,26 @@
             </section>
 
 
-            <!-- Add Assignment Section -->
+            <!-- ADD ASSIGNMENT -->
             <section id="add-assignment" class="form-section">
 
                 <div class="section-heading">
                     <div>
-                        <h2>Add an Assignment</h2>
-                        <p>Enter your coursework details below.</p>
+                        <h2>Add New Assignment</h2>
+                        <p>Enter your assignment details below.</p>
                     </div>
                 </div>
+
 
                 <div class="form-card">
 
                     <form id="assignmentForm">
 
-                        <input
-                            type="hidden"
-                            id="assignmentId"
-                            name="assignmentId"
-                        >
-
                         <div class="form-grid">
 
+                            <!-- TITLE -->
                             <div class="form-group full-width">
+
                                 <label for="title">
                                     Assignment Title
                                 </label>
@@ -144,13 +161,17 @@
                                     type="text"
                                     id="title"
                                     name="title"
-                                    placeholder="e.g. Software Engineering Report"
+                                    placeholder="Enter assignment title"
+                                    maxlength="100"
                                     required
                                 >
+
                             </div>
 
 
+                            <!-- SUBJECT -->
                             <div class="form-group full-width">
+
                                 <label for="subject">
                                     Module or Subject
                                 </label>
@@ -159,13 +180,17 @@
                                     type="text"
                                     id="subject"
                                     name="subject"
-                                    placeholder="e.g. Software Engineering"
+                                    placeholder="Enter module name"
+                                    maxlength="100"
                                     required
                                 >
+
                             </div>
 
 
+                            <!-- DEADLINE -->
                             <div class="form-group">
+
                                 <label for="dueDate">
                                     Submission Deadline
                                 </label>
@@ -176,12 +201,15 @@
                                     name="dueDate"
                                     required
                                 >
+
                             </div>
 
 
+                            <!-- PRIORITY -->
                             <div class="form-group">
+
                                 <label for="priority">
-                                    Priority
+                                    Assignment Priority
                                 </label>
 
                                 <select
@@ -189,16 +217,23 @@
                                     name="priority"
                                     required
                                 >
+
                                     <option value="Low">Low</option>
+
                                     <option value="Medium" selected>
                                         Medium
                                     </option>
+
                                     <option value="High">High</option>
+
                                 </select>
+
                             </div>
 
 
+                            <!-- STATUS -->
                             <div class="form-group full-width">
+
                                 <label for="status">
                                     Assignment Status
                                 </label>
@@ -208,19 +243,27 @@
                                     name="status"
                                     required
                                 >
-                                    <option value="Pending">Pending</option>
+
+                                    <option value="Pending">
+                                        Pending
+                                    </option>
+
                                     <option value="In Progress">
                                         In Progress
                                     </option>
+
                                     <option value="Completed">
                                         Completed
                                     </option>
+
                                 </select>
+
                             </div>
 
                         </div>
 
 
+                        <!-- FORM BUTTONS -->
                         <div class="form-actions">
 
                             <button
@@ -247,49 +290,75 @@
             </section>
 
 
-            <!-- Assignment List -->
+            <!-- ASSIGNMENT LIST -->
             <section id="assignments" class="assignments-section">
 
                 <div class="section-heading">
                     <div>
                         <h2>My Assignments</h2>
-                        <p>View and manage your coursework.</p>
+                        <p>View, search and manage your coursework.</p>
                     </div>
                 </div>
 
 
-                <!-- Search and Filter -->
+                <!-- SEARCH AND FILTER -->
                 <div class="filter-bar">
 
                     <div class="search-box">
+
                         <input
                             type="search"
                             id="searchInput"
-                            placeholder="Search assignments..."
+                            placeholder="Search by assignment or subject..."
                             aria-label="Search assignments"
                         >
+
                     </div>
 
-                    <select id="filterStatus" aria-label="Filter by status">
-                        <option value="All">All Assignments</option>
-                        <option value="Pending">Pending</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Completed">Completed</option>
+
+                    <select
+                        id="filterStatus"
+                        aria-label="Filter assignments by status"
+                    >
+
+                        <option value="All">
+                            All Assignments
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
                     </select>
 
                 </div>
 
 
-                <!-- Assignment Display -->
-                <div id="assignmentsList" class="assignment-list">
+                <!-- JAVASCRIPT DISPLAYS ASSIGNMENTS HERE -->
+                <div
+                    id="assignmentsList"
+                    class="assignment-list"
+                >
 
                     <div class="empty-state">
+
                         <div class="empty-icon">▤</div>
+
                         <h3>No assignments yet</h3>
+
                         <p>
-                            Add your first assignment to start organising
-                            your coursework.
+                            Add your first assignment to start
+                            organising your coursework.
                         </p>
+
                     </div>
 
                 </div>
@@ -297,17 +366,21 @@
             </section>
 
 
-            <!-- Footer -->
+            <!-- FOOTER -->
             <footer class="footer">
 
                 <p>
-                    Student Assignment Tracking and Deadline Management
-                    System
+                    Student Assignment Tracking and Deadline
+                    Management System
                 </p>
 
                 <small>
-                    Developed by Ashish Polangi, Ziauddin Mohammed
-                    and Krishna Kumar Sah.
+                    Developed by Ashish Polangi,
+                    Ziauddin Mohammed and Krishna Kumar Sah.
+                </small>
+
+                <small class="footer-copy">
+                    Academic Software Engineering Project
                 </small>
 
             </footer>
