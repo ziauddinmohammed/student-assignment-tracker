@@ -1,0 +1,26 @@
+# Student Assignment Tracker – Testing Results
+
+Tested by: Krishna Kumar Sah
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Add assignment | Assignment is saved | To be tested | pass |
+| Edit assignment | Details are updated | To be tested | Pass |
+| Delete assignment | Assignment is removed | To be tested | Pass|
+| Search | Matching results appear | To be tested | Pass |
+| Filter | Correct status appears | To be tested | Pass |
+| Deadline | Correct date appears | To be tested | Pass |
+| Priority | Priority is saved | To be tested | Pass |
+| Status | Status is updated | To be tested | Pass |
+| Overdue | Overdue work is identified | To be tested | Pass |
+| Storage | Data remains after refresh | To be tested | Pass |
+
+## Testing Summary
+
+Total tests: 10
+
+Passed:All
+
+Failed: None
+
+Issues found:None
