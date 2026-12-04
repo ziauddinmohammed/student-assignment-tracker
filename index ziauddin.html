@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Assignment Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">ST</span>
+                <h2>StudyTrack</h2>
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#assignments" class="nav-link">
+                    <span>▤</span> My Assignments
+                </a>
+
+                <a href="#add-assignment" class="nav-link">
+                    <span>＋</span> Add Assignment
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>STUDENT WORKSPACE</p>
+                <small>Stay organised. Meet your deadlines.</small>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+
+                <div>
+                    <p class="welcome-text">YOUR STUDY DASHBOARD</p>
+                    <h1>Stay on top of your assignments.</h1>
+                    <p class="subtitle">
+                        Organise your coursework and manage your deadlines
+                        in one place.
+                    </p>
+                </div>
+
+                <div class="date-display">
+                    <span> TODAY </span>
+                    <strong id="currentDate">Loading date...</strong>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Statistics -->
+            <section id="dashboard" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Track your academic progress.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card total-card">
+                        <div class="stat-icon">▣</div>
+                        <p>Total Assignments</p>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+
+                    <div class="stat-card pending-card">
+                        <div class="stat-icon">◷</div>
+                        <p>Pending</p>
+                        <h2 id="pendingCount">0</h2>
+                    </div>
+
+                    <div class="stat-card progress-card">
+                        <div class="stat-icon">↗</div>
+                        <p>In Progress</p>
+                        <h2 id="progressCount">0</h2>
+                    </div>
+
+                    <div class="stat-card completed-card">
+                        <div class="stat-icon">✓</div>
+                        <p>Completed</p>
+                        <h2 id="completedCount">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Add Assignment Section -->
+            <section id="add-assignment" class="form-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Add an Assignment</h2>
+                        <p>Enter your coursework details below.</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+
+                    <form id="assignmentForm">
+
+                        <input
+                            type="hidden"
+                            id="assignmentId"
+                            name="assignmentId"
+                        >
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+                                <label for="title">
+                                    Assignment Title
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="title"
+                                    name="title"
+                                    placeholder="e.g. Software Engineering Report"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="form-group full-width">
+                                <label for="subject">
+                                    Module or Subject
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="subject"
+                                    name="subject"
+                                    placeholder="e.g. Software Engineering"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="dueDate">
+                                    Submission Deadline
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="dueDate"
+                                    name="dueDate"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="priority">
+                                    Priority
+                                </label>
+
+                                <select
+                                    id="priority"
+                                    name="priority"
+                                    required
+                                >
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>
+                                        Medium
+                                    </option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group full-width">
+                                <label for="status">
+                                    Assignment Status
+                                </label>
+
+                                <select
+                                    id="status"
+                                    name="status"
+                                    required
+                                >
+                                    <option value="Pending">Pending</option>
+                                    <option value="In Progress">
+                                        In Progress
+                                    </option>
+                                    <option value="Completed">
+                                        Completed
+                                    </option>
+                                </select>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                id="saveButton"
+                                class="primary-button"
+                            >
+                                + Save Assignment
+                            </button>
+
+                            <button
+                                type="reset"
+                                class="secondary-button"
+                            >
+                                Clear Form
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- Assignment List -->
+            <section id="assignments" class="assignments-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Assignments</h2>
+                        <p>View and manage your coursework.</p>
+                    </div>
+                </div>
+
+
+                <!-- Search and Filter -->
+                <div class="filter-bar">
+
+                    <div class="search-box">
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search assignments..."
+                            aria-label="Search assignments"
+                        >
+                    </div>
+
+                    <select id="filterStatus" aria-label="Filter by status">
+                        <option value="All">All Assignments</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Assignment Display -->
+                <div id="assignmentsList" class="assignment-list">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">▤</div>
+                        <h3>No assignments yet</h3>
+                        <p>
+                            Add your first assignment to start organising
+                            your coursework.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+
+                <p>
+                    Student Assignment Tracking and Deadline Management
+                    System
+                </p>
+
+                <small>
+                    Developed by Ashish Polangi, Ziauddin Mohammed
+                    and Krishna Kumar Sah.
+                </small>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
